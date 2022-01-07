@@ -2,13 +2,6 @@
 tags: NYCU-ME, NCTU
 ---
 
-<style>
-.navbar-brand .hidden-xs:before {
-    content: ' NYCU.ME ×';
-    
-}
-</style>
-
 # NYCU-ME APIs Docs
 
 [TOC]
