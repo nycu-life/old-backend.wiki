@@ -61,14 +61,17 @@ Example.
       "expDate": {},
       "id": {},
       "regDate": {}
+      "records": [
+         {
+            "ttl": {}, "type": {}, "value": {}
+         },
+         ...
+      ]
     }, 
     ...
   ],
   "email": {},
-  "exp": {},
-  "iat": {},
-  "iss": {},
-  "nbf": {},
+  "limit": {},
   "uid": {},
   "username": {}
 }
