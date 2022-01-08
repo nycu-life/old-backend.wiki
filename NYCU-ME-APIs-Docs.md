@@ -146,6 +146,10 @@ Status: 200
 }
 ```
 
+### [POST] Renew a domain name: /renew/<path:domain>
+
+You must be logged to do it.
+
 ### [POST] Add new record: /ddns/<path:domain>/records/<string:type>/<string:value>
 
 You must be logged to do it.
