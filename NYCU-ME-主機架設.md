@@ -110,7 +110,7 @@ nycu.me			IN SOA	dns1.nycu.me. admin.nycu.me. (
 				)
 			NS	ns1.nycu.me.
 $ORIGIN nycu.me.
-ns1			A	140.113.89.35
+ns1			A	123.193.26.19
 ```
 
 防火牆：
@@ -182,7 +182,7 @@ CREATE TABLE `domains` (
 CREATE TABLE `records` (
     `domain` INT(11) NOT NULL,
     `type` char(16) NOT NULL,
-    `value` char(16) NOT NULL,
+    `value` char(256) NOT NULL,
     `ttl` INT(11) NOT NULL,
     `regDate` DATETIME,
     `expDate` DATETIME,
