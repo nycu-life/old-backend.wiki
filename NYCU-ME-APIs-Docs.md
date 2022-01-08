@@ -174,6 +174,8 @@ Status: 200
 }
 ```
 
+You can pass a JSON in request body, which contains one integer element `ttl`, where `0 < ttl <= 86400`.
+
 ### [Delete] Delete record: /ddns/<path:domain>/records/<string:type>/<string:value>
 
 Similar to add one.
