@@ -57,7 +57,7 @@ Example.
 {
   "domains": [
     {
-      "domain": {},
+      "domainName": {},
       "expDate": {},
       "id": {},
       "regDate": {}
