@@ -87,7 +87,7 @@ Error Types:
 
 ### [POST] Apply Domain Name: /domains/<path:domain>
 
-You would call `https://api.nycu.me/ddns/me/nycu/test` in order to apply `test.nycu.me`.
+You would call `https://api.nycu.me/domains/me/nycu/test` in order to apply `test.nycu.me`.
 
 You must be logged to do it.
 
@@ -100,7 +100,7 @@ You must be logged to do it.
 Example:
 
 ```
-# Calling https://api.nycu.me/ddns/me/nctu/test
+# Calling https://api.nycu.me/domains/me/nctu/test
 Status: 403
 {
   "errorType": "DNSErrors.NotAllowedDomain",
@@ -109,7 +109,7 @@ Status: 403
 ```
 
 ```
-# Calling https://api.nycu.me/ddns/me/nycu/test
+# Calling https://api.nycu.me/domains/me/nycu/test
 Status: 200
 {
   "msg": "ok
@@ -130,7 +130,7 @@ You must be logged to do it.
 
 Example.
 ```
-# Calling https://api.nycu.me/ddns/me/nycu/test
+# Calling https://api.nycu.me/domains/me/nycu/test
 Status: 403
 {
   "errorType": "DNSErrors.AssignedDomainName",
@@ -139,7 +139,7 @@ Status: 403
 ```
 
 ```
-# Calling https://api.nycu.me/ddns/me/nycu/test
+# Calling https://api.nycu.me/domains/me/nycu/test
 Status: 200
 {
   "msg": "ok"
