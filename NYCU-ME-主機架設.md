@@ -228,7 +228,7 @@ requests
 
 安裝：
 ```
-# dnf install -y install nginx
+# dnf install -y nginx
 ```
 
 設置 reversed proxy：`vim /etc/nginx/nginx.conf`
