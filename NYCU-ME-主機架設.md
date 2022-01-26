@@ -205,19 +205,17 @@ MySQL5.7 預設採用的密碼 policy 還蠻麻煩的，需要有特殊符號還
 # dnf install -y python3.9
 ```
 
-dependencies：
+安裝 dependency：
 ```
-# vim req.txt
-Flask==1.1.1 
-PyMySQL 
-flask-cors 
-pyjwt 
-requests
+python3.9 -m pip install -r requirements.txt
 ```
 
-安裝 dependency： `python3.9 -m "pip" install pip -r /tmp/req.txt`
+啟動 service：
+```
+systemctl enable nycume-api
+systemctl start nycume-api
+```
 
-啟用 Flask：`FLASK_APP=main.py flask run --host=localhost -p 8080`，詳見 `flask run --help`
 :::info
 這邊開 8080，還需要 Nginx 伺服器作 reversed proxy，幫忙上 TLS。
 :::
