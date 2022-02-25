@@ -1,10 +1,4 @@
----
-tags: NYCU-ME, NCTU
----
-
 # NYCU-ME APIs Docs
-
-[TOC]
 
 ## General
 
@@ -15,7 +9,7 @@ tags: NYCU-ME, NCTU
 
 Header: `Authorization` 欄位為 `Bearer {token}`
 
-Example. 
+Example.
 
 ```curl https://api.nycu.me/ -H "Authorization: Bearer {token}```
 
@@ -25,17 +19,17 @@ exp, iat, iss, nbf, uid, username, email
 
 ## Authorization
 
-### [GET] Login: /oauth/<string:code> 
+### [GET] Login: `/oauth/<string:code>`
 
 當你從 [portal](https://id.nycu.edu.tw/o/authorize/?client_id=29ZuGjlHp2R4ctu7lKc6jwLLJjfxrXnuK7LzD55Z&response_type=code&scope=profile) 登入之後，他會 redirect 到某個 url，其中會傳遞一個 code 參數，你可以使用這個 code 來向 backend 詢問使用者的 token，之後將 token 存入 cookie，在每次呼叫 APIs 時傳入。
 
 
 #### Possible Error
 
-| Status Code | Description | 
-| -------- | -------- | 
+| Status Code | Description |
+| -------- | -------- |
 | 200 | Ok and token returned |
-| 401 | code has expired | 
+| 401 | code has expired |
 
 Example.
 
@@ -48,10 +42,10 @@ Example.
 
 ### [GET] Get user's information:/auth
 
-| Status Code | Description | 
-| -------- | -------- | 
+| Status Code | Description |
+| -------- | -------- |
 | 200 | Ok and user's data returned |
-| 401 | not logged or invalid token | 
+| 401 | not logged or invalid token |
 
 ```
 {
@@ -67,7 +61,7 @@ Example.
          },
          ...
       ]
-    }, 
+    },
     ...
   ],
   "email": {},
@@ -85,14 +79,14 @@ Error Types:
 - AssignedDomainName
 - PermissionDenied
 
-### [POST] Apply Domain Name: /domains/<path:domain>
+### [POST] Apply Domain Name: `/domains/<path:domain>`
 
 You would call `https://api.nycu.me/domains/me/nycu/test` in order to apply `test.nycu.me`.
 
 You must be logged to do it.
 
-| Status Code | Description | 
-| -------- | -------- | 
+| Status Code | Description |
+| -------- | -------- |
 | 200 | Ok |
 | 401 | Not logged |
 | 403 | Logged but not allowed(Error Types below) |
@@ -116,14 +110,14 @@ Status: 200
 }
 ```
 
-### [DELETE] Release Domain Name: /domains/<path:domain>
+### [DELETE] Release Domain Name: `/domains/<path:domain>`
 
 Similar to apply one.
 
 You must be logged to do it.
 
-| Status Code | Description | 
-| -------- | -------- | 
+| Status Code | Description |
+| -------- | -------- |
 | 200 | Ok |
 | 401 | Not logged |
 | 403 | Logged but not allowed(Error Types below) |
@@ -146,16 +140,16 @@ Status: 200
 }
 ```
 
-### [POST] Renew a domain name: /renew/<path:domain>
+### [POST] Renew a domain name: `/renew/<path:domain>`
 
 You must be logged to do it.
 
-### [POST] Add new record: /ddns/<path:domain>/records/<string:type>/<string:value>
+### [POST] Add new record: `/ddns/<path:domain>/records/<string:type>/<string:value>`
 
 You must be logged to do it.
 
-| Status Code | Description | 
-| -------- | -------- | 
+| Status Code | Description |
+| -------- | -------- |
 | 200 | Ok |
 | 401 | Not logged |
 | 403 | Logged but not allowed(Error Types below) |
@@ -180,17 +174,16 @@ Status: 200
 
 You can pass a JSON in request body, which contains one integer element `ttl`, where `0 < ttl <= 86400`.
 
-### [Delete] Delete record: /ddns/<path:domain>/records/<string:type>/<string:value>
+### [Delete] Delete record: `/ddns/<path:domain>/records/<string:type>/<string:value>`
 
 Similar to add one.
 
 You must be logged to do it.
 
-| Status Code | Description | 
-| -------- | -------- | 
+| Status Code | Description |
+| -------- | -------- |
 | 200 | Ok |
 | 401 | Not logged |
 | 403 | Logged but not allowed(Error Types below) |
 
 Example.
-

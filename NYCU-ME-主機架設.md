@@ -1,7 +1,3 @@
----
-tags: NYCU-ME, NCTU
----
-
 # NYCU-ME 主機架設
 
 主機（CentOS Stream 8 上 Bind9 實作 DDNS）
@@ -21,7 +17,7 @@ options {
         allow-query     { any; };
 
         recursion no;
-        
+
         dnssec-enable yes;
         dnssec-validation yes;
 
@@ -42,7 +38,7 @@ logging
      channel lamer-log {
          file"/var/log/named_lamer.log" versions 3 size 100m;
          severity info;
-         print-severity yes; 
+         print-severity yes;
         print-time yes;
          print-category yes;
      };
@@ -59,7 +55,7 @@ logging
         print-category yes;
     };
     category lame-servers { lamer-log; };
-    category security{ security-log;};     
+    category security{ security-log;};
     category queries { query-log;};
     category default { default-log;};
 };
@@ -75,7 +71,7 @@ include "/etc/named/zones.conf";
 zone "nycu.me" {
     type master;
     file "/var/named/nycu.me.db";
-    
+
     allow-update { !{ !localhost; any; }; key "ddnskey"; };
     allow-transfer { localhost; };
 
@@ -127,12 +123,9 @@ ns1			A	123.193.26.19
 
 ## MySQL
 
-(安裝 MySQL5.7)[https://computingforgeeks.com/install-mysql-5-7-on-centos-rhel-linux/]
-:::warning
-Why Not MySQL8？
+[安裝 MySQL5.7](https://computingforgeeks.com/install-mysql-5-7-on-centos-rhel-linux/)
+Q: Why Not MySQL8？ A: 之前 PyMySQL 還無法支援 MySQL8。
 
-之前 PyMySQL 還無法支援 MySQL8。
-:::
 
 啟用：
 ```
@@ -190,9 +183,8 @@ CREATE TABLE `records` (
     FOREIGN KEY (`domain`) REFERENCES `domains`(`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 ```
-:::info
-MySQL5.7 預設採用的密碼 policy 還蠻麻煩的，需要有特殊符號還要大小寫字母。
-:::
+注意 MySQL5.7 預設採用的密碼 policy 還蠻麻煩的，需要有特殊符號還要大小寫字母。
+
 
 引入資料庫：`mysql -u root -p < db.sql`
 
@@ -215,10 +207,8 @@ python3.9 -m pip install -r requirements.txt
 systemctl enable nycume-api
 systemctl start nycume-api
 ```
+注意這邊開 8080，還需要 Nginx 伺服器作 reversed proxy，幫忙上 TLS。
 
-:::info
-這邊開 8080，還需要 Nginx 伺服器作 reversed proxy，幫忙上 TLS。
-:::
 
 ## Nginx 伺服器
 
@@ -246,16 +236,14 @@ http{
 }
 ```
 
-:::danger
 
-一開始遇到問題，查了一下 Log：
+> 一開始遇到問題，查了一下 Log 發現有這個錯誤：
 ```
 2021/08/17 11:47:38 [crit] 30355#0: *1 connect() to 127.0.0.1:8080 failed (13: Permission denied) while connecting to upstream, client: 127.0.0.1, server: -, request: "GET / HTTP/1.1", upstream: "http://127.0.0.1:8080/", host: "localhost"
 ```
-發現是 SELinux 的安全機制拒絕了這個 reversed proxy 的行為（事實上在做 NA 作業時候我遇過一模一樣的問題）。
+> 發現是 SELinux 的安全機制拒絕了這個 reversed proxy 的行為（事實上在做 NA 作業時候我遇過一模一樣的問題）。
 解決方式：`setsebool -P httpd_can_network_relay 1`
 
-:::
 
 設置 TLS：
 ```
