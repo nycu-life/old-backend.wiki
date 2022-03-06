@@ -150,37 +150,53 @@ USE `nycu_me_dns`;
 GRANT ALL PRIVILEGES ON `nycu_me_dns`.* TO 'nycu_dns'@'%' IDENTIFIED BY '{user_pwd}';
 flush privileges;
 
-CREATE TABLE `users` (
-    `id` VARCHAR(16) NOT NULL UNIQUE,
-    `name` VARCHAR(256) NOT NULL,
-    `username` VARCHAR(256) NOT NULL,
-    `password` VARCHAR(100) NOT NULL DEFAULT '',
-    `status` VARCHAR(16) NOT NULL,
-    `email` VARCHAR(256) NOT NULL,
-    `limit` INT(11) NOT NULL DEFAULT 2,
-    PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+--
+-- Table structure for table `domains`
+--
 
 CREATE TABLE `domains` (
-    `id` INT(11) NOT NULL AUTO_INCREMENT,
-    `userId` VARCHAR(16) NOT NULL,
-    `domain` varchar(63) NOT NULL,
-    `regDate` DATETIME,
-    `expDate` DATETIME,
-    `status` TINYINT(1) DEFAULT 1,
-    PRIMAR    Y KEY (`id`),
-    FOREIGN KEY (`userId`) REFERENCES `users`(`id`)
-) ENGI    NE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4;
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `userId` varchar(16) NOT NULL,
+  `domain` text,
+  `regDate` datetime DEFAULT NULL,
+  `expDate` datetime DEFAULT NULL,
+  `status` tinyint(1) DEFAULT '1',
+  PRIMARY KEY (`id`),
+  KEY `userId` (`userId`),
+  CONSTRAINT `domains_ibfk_1` FOREIGN KEY (`userId`) REFERENCES `users` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=66 DEFAULT CHARSET=utf8mb4;
+
+--
+-- Table structure for table `records`
+--
 
 CREATE TABLE `records` (
-    `domain` INT(11) NOT NULL,
-    `type` char(16) NOT NULL,
-    `value` char(256) NOT NULL,
-    `ttl` INT(11) NOT NULL,
-    `regDate` DATETIME,
-    `expDate` DATETIME,
-    `status` TINYINT(1) DEFAULT 1,
-    FOREIGN KEY (`domain`) REFERENCES `domains`(`id`)
+  `domain` int(11) NOT NULL,
+  `type` char(16) NOT NULL,
+  `value` varchar(256) DEFAULT NULL,
+  `ttl` int(11) NOT NULL,
+  `regDate` datetime DEFAULT NULL,
+  `expDate` datetime DEFAULT NULL,
+  `status` tinyint(1) DEFAULT '1',
+  KEY `domain` (`domain`),
+  CONSTRAINT `records_ibfk_1` FOREIGN KEY (`domain`) REFERENCES `domains` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Table structure for table `users`
+--
+
+CREATE TABLE `users` (
+  `Id` varchar(16) NOT NULL,
+  `name` varchar(256) NOT NULL,
+  `username` varchar(256) NOT NULL,
+  `password` varchar(100) NOT NULL DEFAULT '',
+  `status` varchar(16) NOT NULL,
+  `email` varchar(256) NOT NULL,
+  `limit` int(11) NOT NULL DEFAULT '2',
+  PRIMARY KEY (`Id`),
+  UNIQUE KEY `id` (`Id`),
+  UNIQUE KEY `Id_2` (`Id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 ```
 注意 MySQL5.7 預設採用的密碼 policy 還蠻麻煩的，需要有特殊符號還要大小寫字母。
